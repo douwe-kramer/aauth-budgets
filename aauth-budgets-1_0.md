@@ -943,6 +943,8 @@ A person server holding a `spend_limit` MUST keep the allocations it issued in t
 
 Where such a resource serves the `sub` query, the person server MAY instead count the growth in the person's `all_time` counter at that resource since the mission's first allocation there. That figure includes the mission's spend and may include other spend, so it bounds the mission's spend from above, by the same difference method #settlement gives for trailing windows.
 
+When a person server presents a mission that supersedes one carrying a `spend_limit`, it SHOULD show what has been metered and what is still allocated under the superseded mission, so the person sets the new limit knowing that.
+
 The member records a ceiling on the person server's own allocations; it does not make a resource's `budget` a cross-resource guarantee. Over-issuance through concurrent tokens (#security-concurrency) still applies, bounded by token lifetime, and a mission whose resources meter only in non-currency units gets nothing from the limit.
 
 # Usage Counters {#usage-counters}
